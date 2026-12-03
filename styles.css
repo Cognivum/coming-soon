@@ -448,10 +448,18 @@ h3 {
 @media (max-width: 1040px) {
   cognivum-global-header .cgv-header__inner {
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(var(--cgv-header-height), auto) auto auto;
     grid-template-areas:
       "brand menu"
       "nav nav"
       "cta cta";
+    padding-block: 0;
+    row-gap: 0;
+  }
+
+  cognivum-global-header .cgv-header.is-menu-open .cgv-header__inner {
+    padding-bottom: 0.45rem;
+    row-gap: 0.55rem;
   }
 
   cognivum-global-header .cgv-brand {
