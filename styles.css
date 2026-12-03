@@ -445,6 +445,30 @@ h3 {
   color: #fff;
 }
 
+@media (max-width: 1040px) {
+  cognivum-global-header .cgv-header__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand menu"
+      "nav nav"
+      "cta cta";
+  }
+
+  cognivum-global-header .cgv-brand {
+    justify-self: start;
+    max-width: 100%;
+  }
+
+  cognivum-global-header .cgv-brand img {
+    height: auto;
+    max-height: 48px;
+  }
+
+  cognivum-global-header .cgv-menu-toggle {
+    grid-area: menu;
+  }
+}
+
 @media (max-width: 920px) {
   .header-inner {
     grid-template-columns: 1fr;
