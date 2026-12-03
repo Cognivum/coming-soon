@@ -56,7 +56,9 @@
 }
 
 .cgv-cookie-links {
-  padding: 0.35rem 0;
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  padding: 0 0 0.65rem;
   font-size: 0.88rem;
 }
 
@@ -80,14 +82,4 @@
 .cgv-cookie-links :focus-visible {
   outline: 2px solid #202020;
   outline-offset: 3px;
-}
-
-@media (max-width: 640px) {
-  .cgv-footer__inner.cgv-cookie-footer {
-    flex-wrap: wrap;
-  }
-
-  .cgv-cookie-links {
-    flex-basis: 100%;
-  }
 }

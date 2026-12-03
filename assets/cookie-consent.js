@@ -83,8 +83,9 @@
       '</div>';
     document.body.append(banner);
 
-    const links = document.createElement("div");
+    const links = document.createElement("nav");
     links.className = "cgv-cookie-links";
+    links.setAttribute("aria-label", "Privacy and cookies");
     const link = document.createElement("a");
     link.href = privacyUrl;
     link.textContent = "Privacy & cookies";
@@ -92,8 +93,7 @@
     settings.type = "button";
     settings.textContent = "Cookie settings";
     links.append(link, settings);
-    const footer = document.querySelector(".cgv-footer__inner") || document.querySelector("footer") || document.body;
-    footer.classList.add("cgv-cookie-footer");
+    const footer = document.querySelector(".cgv-footer") || document.querySelector("footer") || document.body;
     footer.append(links);
 
     const showBanner = (moveFocus) => {
