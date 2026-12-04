@@ -88,13 +88,18 @@
     links.setAttribute("aria-label", "Privacy and cookies");
     const link = document.createElement("a");
     link.href = privacyUrl;
-    link.textContent = "Privacy & cookies";
+    link.textContent = "Privacy";
     const settings = document.createElement("button");
     settings.type = "button";
     settings.textContent = "Cookie settings";
     links.append(link, settings);
-    const footer = document.querySelector(".cgv-footer") || document.querySelector("footer") || document.body;
-    footer.append(links);
+    const backToTop = document.querySelector(".cgv-footer__inner > .cgv-back-to-top");
+    if (backToTop) {
+      backToTop.before(links);
+    } else {
+      const footer = document.querySelector("footer") || document.body;
+      footer.append(links);
+    }
 
     const showBanner = (moveFocus) => {
       banner.hidden = false;
