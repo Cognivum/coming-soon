@@ -75,6 +75,65 @@
         "</header>";
 
       this.bindInteractions();
+      if (active === "home") this.bindHomeSections();
+    }
+
+    bindHomeSections() {
+      const main = document.querySelector("main#home");
+      const home = this.querySelector('.cgv-nav__link[href="https://www.cognivum.com/"]');
+      if (!main || !home) return;
+
+      const sections = ["about", "for-authors", "contact"].map((id) => ({
+        section: main.querySelector("#" + id),
+        link: this.querySelector('.cgv-nav__link[href$="#' + id + '"]'),
+      })).filter(({ section, link }) => section && link);
+      if (!sections.length) return;
+
+      const links = [home, ...sections.map(({ link }) => link)];
+      const root = document.documentElement;
+      let activeLink;
+      let framePending = false;
+      let offset = 0;
+
+      const update = () => {
+        framePending = false;
+        let current = home;
+        const scroll = window.scrollY;
+        if (scroll > 1) {
+          for (const { section, link } of sections) {
+            if (section.getBoundingClientRect().top <= offset) current = link;
+          }
+          if (scroll + window.innerHeight >= root.scrollHeight - 2) {
+            current = sections[sections.length - 1].link;
+          }
+        }
+
+        if (current === activeLink) return;
+        activeLink = current;
+        for (const link of links) {
+          link.classList.toggle("is-active", link === current);
+          if (link === current) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      };
+
+      const scheduleUpdate = () => {
+        if (framePending) return;
+        framePending = true;
+        window.requestAnimationFrame(update);
+      };
+
+      const measure = () => {
+        const headerHeight = parseFloat(window.getComputedStyle(root).getPropertyValue("--cgv-header-height"));
+        offset = (headerHeight || 84) + 12;
+        scheduleUpdate();
+      };
+
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("hashchange", scheduleUpdate);
+      window.addEventListener("resize", measure, { passive: true });
+      window.addEventListener("pageshow", measure);
+      measure();
     }
 
     bindInteractions() {

@@ -11,6 +11,20 @@
         '    <a class="cgv-back-to-top" href="#top" aria-label="Back to top" title="Back to top">&#8593;</a>' +
         "  </div>" +
         "</footer>";
+
+      const backToTop = this.querySelector(".cgv-back-to-top");
+      backToTop.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!("scrollBehavior" in document.documentElement.style) ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        if (window.location.hash !== backToTop.hash) {
+          window.history.pushState(window.history.state, "", backToTop.hash);
+        }
+        event.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     }
   }
 
